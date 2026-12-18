@@ -54,15 +54,22 @@
 </style>
 </head>
 <body>
-<iframe id="app" title="Entrenar" src="https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec" allow="clipboard-write; fullscreen" referrerpolicy="origin"></iframe>
+<iframe id="app" title="Entrenar" allow="clipboard-write; fullscreen" referrerpolicy="origin"></iframe>
 <div id="respaldo" hidden><a href="https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec">Abrir la app</a></div>
 <noscript><p><a href="https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec">Abrir la app</a></p></noscript>
 <script>
   (function () {
+    /* La app vive en Apps Script y el navegador guarda una copia de esa direccion.
+       Cada carga y cada navegacion llevan una marca de tiempo para pedir siempre la ultima. */
+    var BASE = 'https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec';
     var marco = document.getElementById('app');
     var respaldo = document.getElementById('respaldo');
     var cargado = false;
+    function conMarca(url) {
+      return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
+    }
     marco.addEventListener('load', function () { cargado = true; });
+    marco.src = conMarca(BASE);
     setTimeout(function () { if (!cargado) { respaldo.hidden = false; } }, 6000);
     window.addEventListener('message', function (e) {
       var d = e.data;
@@ -70,7 +77,7 @@
       if (d.url.indexOf('https://script.google.com/macros/s/') !== 0) { return; }
       cargado = true;
       respaldo.hidden = true;
-      marco.src = d.url;
+      marco.src = conMarca(d.url);
     });
   })();
 </script>
