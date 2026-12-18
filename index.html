@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrenar</title>
+<meta name="theme-color" content="#F2F5F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Entrenar">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; height: 100%; background: #F2F5F9; }
+  @media (prefers-color-scheme: dark) { html, body { background: #000000; } }
+  body {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    -webkit-tap-highlight-color: transparent;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #F2F5F9;
+  }
+  @media (prefers-color-scheme: dark) { iframe { background: #000000; } }
+  #respaldo {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 10;
+    font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  #respaldo[hidden] { display: none; }
+  #respaldo a {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(20, 24, 31, 0.72);
+    color: #ffffff;
+    text-decoration: none;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  noscript p { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Entrenar" src="https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec" allow="clipboard-write; fullscreen" referrerpolicy="origin"></iframe>
+<div id="respaldo" hidden><a href="https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec">Abrir la app</a></div>
+<noscript><p><a href="https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec">Abrir la app</a></p></noscript>
+<script>
+  (function () {
+    var marco = document.getElementById('app');
+    var respaldo = document.getElementById('respaldo');
+    var cargado = false;
+    marco.addEventListener('load', function () { cargado = true; });
+    setTimeout(function () { if (!cargado) { respaldo.hidden = false; } }, 6000);
+  })();
+</script>
+</body>
+</html>
