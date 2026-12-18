@@ -64,6 +64,14 @@
     var cargado = false;
     marco.addEventListener('load', function () { cargado = true; });
     setTimeout(function () { if (!cargado) { respaldo.hidden = false; } }, 6000);
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || d.tipo !== 'entrenar:navegar' || typeof d.url !== 'string') { return; }
+      if (d.url.indexOf('https://script.google.com/macros/s/') !== 0) { return; }
+      cargado = true;
+      respaldo.hidden = true;
+      marco.src = d.url;
+    });
   })();
 </script>
 </body>
