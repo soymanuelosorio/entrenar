@@ -31,52 +31,26 @@
     background: #F2F5F9;
   }
   @media (prefers-color-scheme: dark) { iframe { background: #000000; } }
-  #respaldo {
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: calc(14px + env(safe-area-inset-bottom));
-    z-index: 10;
-    font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  #respaldo[hidden] { display: none; }
-  #respaldo a {
-    display: block;
-    padding: 10px 16px;
-    border-radius: 999px;
-    background: rgba(20, 24, 31, 0.72);
-    color: #ffffff;
-    text-decoration: none;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
   noscript p { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; text-align: center; }
 </style>
 </head>
 <body>
 <iframe id="app" title="Entrenar" allow="clipboard-write; fullscreen" referrerpolicy="origin"></iframe>
-<div id="respaldo" hidden><a href="https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec">Abrir la app</a></div>
-<noscript><p><a href="https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec">Abrir la app</a></p></noscript>
+<noscript><p>Esta app necesita JavaScript para abrirse.</p></noscript>
 <script>
   (function () {
     /* La app vive en Apps Script y el navegador guarda una copia de esa direccion.
        Cada carga y cada navegacion llevan una marca de tiempo para pedir siempre la ultima. */
     var BASE = 'https://script.google.com/macros/s/AKfycbwPA3deD7-Y0GB34Kuprc78xdajWXZ2QNM4rM-p1i7F6_6Yt-xFz5Ms68vQ64kgd47rPw/exec';
     var marco = document.getElementById('app');
-    var respaldo = document.getElementById('respaldo');
-    var cargado = false;
     function conMarca(url) {
       return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
     }
-    marco.addEventListener('load', function () { cargado = true; });
     marco.src = conMarca(BASE);
-    setTimeout(function () { if (!cargado) { respaldo.hidden = false; } }, 6000);
     window.addEventListener('message', function (e) {
       var d = e.data;
       if (!d || d.tipo !== 'entrenar:navegar' || typeof d.url !== 'string') { return; }
       if (d.url.indexOf('https://script.google.com/macros/s/') !== 0) { return; }
-      cargado = true;
-      respaldo.hidden = true;
       marco.src = conMarca(d.url);
     });
   })();
