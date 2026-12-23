@@ -16,6 +16,7 @@ Hasta la versión 84 la app enseñaba un ejercicio a la vez y ofrecía un botón
 - Marca el primero y el foco salta solo al segundo: no hay botón ni pregunta.
 - Marca el segundo y arrancan los 2 minutos.
 - El descanso cero entre los dos no se dibuja: no es un paso, no existe.
+- Mientras la ronda está abierta no se dibuja ningún reloj. Donde iría el cronómetro va la acción siguiente: «Sin descanso · sigue <el otro>». El cronómetro aparece cuando la ronda se cierra, que es cuando el descanso existe de verdad.
 
 ## Lo que NO cambia
 
@@ -45,6 +46,7 @@ Las rondas se arman por posición: la serie 1 de A con la serie 1 de B, la 2 con
 - La línea de progresión («Hoy 40 kg · subes 2,5 desde el 19 dic») se esconde en las tarjetas de pareja: cada fila ya trae su kg y sus reps de la hoja, y dos progresiones en una tarjeta era ruido.
 - La nota de la pareja quita el «Superserie con X» (ya se ve en la tarjeta) y deja lo que sí dice algo: «nuevo: busca tu peso», «al fallo, sin peso, sin métodos».
 - El botón de abajo sigue llevando a la tarjeta siguiente («Sigue con Remo mancuerna»). Lo que desapareció es el «sigue con» hacia el otro del par: a ese ya te lleva la app sola.
+- El cronómetro y los atajos de 45 s / 1 min / 2 min se esconden mientras quede una fila sin marcar en la ronda abierta (`actualizarDescanso_()`), y vuelven en cuanto la ronda se cierra. Si alguien quita eso, vuelve el «descanso cero» dibujado como si fuera un paso, que es justo lo que se quería evitar. Un descanso que ya esté corriendo no se esconde.
 
 ## Cómo verificarlo
 
