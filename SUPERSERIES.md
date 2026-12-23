@@ -18,18 +18,19 @@ Hasta la versión 84 la app enseñaba un ejercicio a la vez y ofrecía un botón
 - El descanso cero entre los dos no se dibuja: no es un paso, no existe.
 - Mientras la ronda está abierta no se dibuja ningún reloj. Donde iría el cronómetro va la acción siguiente: «Sin descanso · sigue el otro ejercicio». El cronómetro aparece cuando la ronda se cierra, que es cuando el descanso existe de verdad.
 
-## El lenguaje de «dónde estoy» (decisión del 23 dic 2026)
+## El lenguaje de «dónde estoy» (decisión del 23 dic 2026, cerrada)
 
-Manuel señaló el contorno discontinuo que marca dónde está como lo que más le sirvió de la pantalla. Se queda, y queda escrito aquí para que nadie lo quite pensando que es decoración.
+Manuel señaló el contorno discontinuo como lo que más le sirvió de la pantalla y pidió unificarlo: **en la pantalla hay un solo contorno discontinuo y siempre quiere decir «aquí estás»**.
 
 - **Relleno quiere decir hecho**: la fila marcada va en verde con su check.
-- **Discontinuo quiere decir el presente**: el contorno punteado señala el sitio donde él está parado.
-- El anillo de turno es la otra señal de presente: dice a qué fila le toca.
-- Funciona porque nada más en la pantalla usa esa línea: no compite con el verde de lo hecho ni con el anillo de la fila que toca.
+- **Discontinuo quiere decir el presente**: el contorno discontinuo rodea la ronda activa, la primera con alguna fila sin marcar, y se mueve con él.
+- **El anillo de turno** marca la fila dentro de la ronda. Es otra pregunta: el anillo dice qué fila toca, el discontinuo dice en qué ronda está.
+- Cuando la tarjeta se termina no hay ronda activa y no queda ningún discontinuo: la señal desaparece porque ya no hay un «aquí».
+- Las filas de calentamiento **ya no llevan borde discontinuo**. Se reconocen por su etiqueta CALENT. y su fondo tenue, y eso alcanza. Antes lo llevaban y competía con la señal de la ronda: dos cosas discontinuas en pantalla, y la de la fila no quería decir «estás aquí».
 
-**Regla para el futuro:** si un cambio necesita una señal nueva de «usted está aquí», tiene que hablar este mismo idioma (discontinuo = presente) en vez de inventar otro color, otro borde o una animación nueva. Una señal nueva que no siga esta regla rompe la única razón por la que la actual funciona: que es la única cosa de la pantalla que se ve así.
+**Regla para el futuro:** una señal nueva de «usted está aquí» tiene que hablar este mismo idioma (discontinuo = presente), no inventar otro color, otro borde ni una animación. Y no puede haber dos cosas discontinuas en pantalla a la vez: la señal funciona porque es única.
 
-Dónde vive hoy: `border-style:dashed` en `.serie.calent`, que son las filas de calentamiento, y el anillo `.serie.turno` de la fila que toca. Es decir, el contorno discontinuo aparece hoy en la fila activa cuando esa fila es de calentamiento; en las demás, el presente se marca con el anillo.
+Dónde vive en el código: `.ronda.activa` pone `border:1.5px dashed var(--accion)` sobre el bloque de la ronda; `pintar()` arma cada bloque con su `data-ronda` y `pintarRondaActiva_()` recalcula cuál es la activa cada vez que se marca una serie. Las rondas inactivas llevan el mismo borde en `transparent`, para que nada se mueva al cambiar de ronda. `.serie.calent` conserva el fondo tenue y perdió `border-style:dashed`.
 
 ## Lo que NO cambia
 
