@@ -18,6 +18,19 @@ Hasta la versión 84 la app enseñaba un ejercicio a la vez y ofrecía un botón
 - El descanso cero entre los dos no se dibuja: no es un paso, no existe.
 - Mientras la ronda está abierta no se dibuja ningún reloj. Donde iría el cronómetro va la acción siguiente: «Sin descanso · sigue el otro ejercicio». El cronómetro aparece cuando la ronda se cierra, que es cuando el descanso existe de verdad.
 
+## El lenguaje de «dónde estoy» (decisión del 23 dic 2026)
+
+Manuel señaló el contorno discontinuo que marca dónde está como lo que más le sirvió de la pantalla. Se queda, y queda escrito aquí para que nadie lo quite pensando que es decoración.
+
+- **Relleno quiere decir hecho**: la fila marcada va en verde con su check.
+- **Discontinuo quiere decir el presente**: el contorno punteado señala el sitio donde él está parado.
+- El anillo de turno es la otra señal de presente: dice a qué fila le toca.
+- Funciona porque nada más en la pantalla usa esa línea: no compite con el verde de lo hecho ni con el anillo de la fila que toca.
+
+**Regla para el futuro:** si un cambio necesita una señal nueva de «usted está aquí», tiene que hablar este mismo idioma (discontinuo = presente) en vez de inventar otro color, otro borde o una animación nueva. Una señal nueva que no siga esta regla rompe la única razón por la que la actual funciona: que es la única cosa de la pantalla que se ve así.
+
+Dónde vive hoy: `border-style:dashed` en `.serie.calent`, que son las filas de calentamiento, y el anillo `.serie.turno` de la fila que toca. Es decir, el contorno discontinuo aparece hoy en la fila activa cuando esa fila es de calentamiento; en las demás, el presente se marca con el anillo.
+
 ## Lo que NO cambia
 
 - **Los contadores siguen contando series, no rondas.** Manuel lo decidió el 23 dic: pasar el conteo a rondas habría movido sus números sin avisar. La ronda es la unidad con la que se entrena, no la que se cuenta. El servidor no se tocó: `macros.gs` quedó igual que en la versión 85.
