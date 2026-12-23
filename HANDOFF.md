@@ -33,7 +33,7 @@ Ojo con la URL de `/exec`: circuló por el chat una versión con una letra cambi
 
 ### Archivos del proyecto de Apps Script
 
-- `Code.gs` — 916 líneas. Todo el servidor: leer la hoja, armar los datos, guardar series, enlaces para compartir, `doGet`.
+- `macros.gs` — 916 líneas (33.568 caracteres). Todo el servidor: leer la hoja, armar los datos, guardar series, enlaces para compartir, `doGet`.
 - `Index.html` — 2.439 líneas. La pantalla de entrenar (la que usa a diario), con su CSS y su JS.
 - `Home.html` (segundo HTML, 786 líneas) — la portada: "Hola, Manu", tarjetas de progreso, lista de días, hoja de la semana.
 - `appsscript.json` — manifiesto.
@@ -86,7 +86,7 @@ Una fila por serie. Tres pestañas, y solo tres.
 | M | `Reps_hechas` | Las reps que hizo. **La escribe la app.** |
 | N | `Hecha` | `Y` si la marcó, vacío si no. **La escribe la app.** |
 
-La app escribe exactamente las columnas L, M y N de la fila que corresponde (`guardarSerie`, `Code.gs` línea 835: `sh.getRange(fila, 12, 1, 3)`). No toca el resto. En la columna `Hecha` el valor es el texto `Y`, no un booleano: cualquier script que cuente series tiene que aceptar `Y`.
+La app escribe exactamente las columnas L, M y N de la fila que corresponde (`guardarSerie`, `macros.gs` línea 835: `sh.getRange(fila, 12, 1, 3)`). No toca el resto. En la columna `Hecha` el valor es el texto `Y`, no un booleano: cualquier script que cuente series tiene que aceptar `Y`.
 
 ### `Ejercicios` (164 filas)
 
@@ -116,14 +116,14 @@ Caché: los datos completos se guardan 600 segundos (`CACHE_SEG`) y se invalidan
 
 ### 4.1 Contador de la competencia
 
-- Una constante, una sola línea, arriba de `Code.gs`: `var FECHA_COMPETENCIA = '2027-10-01';` (línea 27), con un comentario que explica que se cambia solo ahí.
+- Una constante, una sola línea, arriba de `macros.gs`: `var FECHA_COMPETENCIA = '2027-10-01';` (línea 27), con un comentario que explica que se cambia solo ahí.
 - Los días se calculan en cada apertura (`diasCompetencia_`), no salen de la caché, para que el número no se quede viejo a medianoche.
 - Se muestra como una línea bajo la pastilla de progreso: "Faltan N días · M semanas para la competencia". Se esconde con el teclado abierto y en modo compacto.
 - **La fecha es un sustituto, no un dato.** Manuel compite en la primera o segunda semana de octubre de 2027 y el día exacto no está publicado. El 1 de octubre de 2027 es un valor provisional puesto para que el contador funcione. Cuando se sepa la fecha, se cambia esa línea y nada más.
 
 ### 4.2 Camino a octubre (barra de sesiones, ritmo e hitos)
 
-Se abre tocando la línea del contador. Todo se calcula en `construirTodo_` (`Code.gs` 469-556) con lo que ya hay en la hoja; no inventa nada.
+Se abre tocando la línea del contador. Todo se calcula en `construirTodo_` (`macros.gs` 469-556) con lo que ya hay en la hoja; no inventa nada.
 
 - **Una sesión = un día con al menos una serie marcada.** No es "día completo".
 - **Meta:** sesiones hechas + las que caben hasta la competencia al ritmo del plan: `planSemana × (díasRestantes / 7)`.
@@ -169,7 +169,7 @@ Está en `Index.html` (líneas 2295-2331), no en el servidor.
 
 ## 6. Decisiones abiertas (no las cierres tú)
 
-1. **El calentamiento y los contadores.** Manuel respondió el 23 dic que el calentamiento "se queda como está", después de que se le dijera que no suma en los contadores. En el código **sí suma**: el servidor cuenta todas las filas del día en "series hechas" y "series planeadas", y no hay ningún filtro de calentamiento (`Code.gs` no tiene ni una referencia a `calent`). Lo único que hace la app es etiquetar la primera fila como "CALENT." cuando es de 20 reps y las demás van a otras reps, y numerar desde S1 las de trabajo. Así que "como está" puede querer decir "que no cuente" (lo que se le dijo) o "que se quede el código como está" (donde cuenta). **Preguntar antes de tocarlo.** Si algún día se decide que no cuente, el cambio es en `construirTodo_`, no en el HTML.
+1. **El calentamiento y los contadores.** Manuel respondió el 23 dic que el calentamiento "se queda como está", después de que se le dijera que no suma en los contadores. En el código **sí suma**: el servidor cuenta todas las filas del día en "series hechas" y "series planeadas", y no hay ningún filtro de calentamiento (`macros.gs` no tiene ni una referencia a `calent`). Lo único que hace la app es etiquetar la primera fila como "CALENT." cuando es de 20 reps y las demás van a otras reps, y numerar desde S1 las de trabajo. Así que "como está" puede querer decir "que no cuente" (lo que se le dijo) o "que se quede el código como está" (donde cuenta). **Preguntar antes de tocarlo.** Si algún día se decide que no cuente, el cambio es en `construirTodo_`, no en el HTML.
 2. **La fila de más en Pantorrilla.** La hoja tiene 4 filas para Pantorrilla desde la semana 2 (la primera de 20 reps y tres de 50), mientras la nota de Martín dice 3 x 50. La app ya la muestra bien (calentamiento + S1, S2, S3), pero la fila de más sigue en la hoja y suma en los contadores. Borrarla es escribir en sus datos: no se hace sin que él lo pida.
 3. **El aviso de "te falta una serie"** (ver 4.3): no se sabe todavía si no se dispara o si es invisible. No se cierra hasta verlo con sus datos.
 
@@ -209,7 +209,7 @@ Está en `Index.html` (líneas 2295-2331), no en el servidor.
 
 ## 10. Mapa del código
 
-`Code.gs` (servidor):
+`macros.gs` (servidor):
 
 - Configuración arriba: `SS_ID`, nombres de pestañas, propiedades, `CACHE_SEG`, `NOMBRE`, `FECHA_COMPETENCIA`.
 - Lectura y armado: `ss_`, `construirTodo_`, `datosApp_`, `diaDe_`, `semana_`, `volumenDe_`, `progreso_`, `pesoCorporal_`.
