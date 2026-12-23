@@ -16,7 +16,7 @@ Hasta la versión 84 la app enseñaba un ejercicio a la vez y ofrecía un botón
 - Marca el primero y el foco salta solo al segundo: no hay botón ni pregunta.
 - Marca el segundo y arrancan los 2 minutos.
 - El descanso cero entre los dos no se dibuja: no es un paso, no existe.
-- Mientras la ronda está abierta no se dibuja ningún reloj. Donde iría el cronómetro va la acción siguiente: «Sin descanso · sigue <el otro>». El cronómetro aparece cuando la ronda se cierra, que es cuando el descanso existe de verdad.
+- Mientras la ronda está abierta no se dibuja ningún reloj. Donde iría el cronómetro va la acción siguiente: «Sin descanso · sigue el otro ejercicio». El cronómetro aparece cuando la ronda se cierra, que es cuando el descanso existe de verdad.
 
 ## Lo que NO cambia
 
